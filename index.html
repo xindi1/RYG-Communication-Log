@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1720" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RYG Log" />
+  <title>RYG Communication Log</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header card">
+      <div class="title-wrap">
+        <p class="eyebrow">Communication Triage</p>
+        <h1>RYG Communication Log</h1>
+        <p class="subtitle">Label → posture → act → move on.</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="ghost-btn" type="button">Theme</button>
+        <button id="exportBtn" class="ghost-btn" type="button">Export</button>
+        <label class="ghost-btn import-label" for="importFile">Import</label>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="card dashboard-card">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Today</p>
+            <h2>Communication picture</h2>
+          </div>
+          <button id="installBtn" class="primary-btn hidden" type="button">Install App</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item summary-red">
+            <span class="label">Red</span>
+            <strong id="countRed">0</strong>
+          </div>
+          <div class="summary-item summary-yellow">
+            <span class="label">Yellow</span>
+            <strong id="countYellow">0</strong>
+          </div>
+          <div class="summary-item summary-green">
+            <span class="label">Green</span>
+            <strong id="countGreen">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="label">Last action</span>
+            <strong id="lastAction">—</strong>
+          </div>
+        </div>
+
+        <div class="today-strip">
+          <button class="strip-item strip-button" id="nowBtn" type="button">
+            <span class="strip-label">Quick fill</span>
+            <strong>Now</strong>
+          </button>
+          <div class="strip-item">
+            <span class="strip-label">Pattern cue</span>
+            <strong id="patternCue">No cluster yet</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card form-card">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Quick Entry</p>
+            <h2>Log a communication episode</h2>
+          </div>
+        </div>
+
+        <form id="entryForm">
+          <input id="entryId" type="hidden" />
+          <div class="form-grid">
+            <div class="field">
+              <label for="entryDate">Date</label>
+              <input id="entryDate" type="text" inputmode="numeric" placeholder="YYYY-MM-DD" required />
+            </div>
+
+            <div class="field">
+              <label for="entryTime">Time</label>
+              <input id="entryTime" type="text" inputmode="numeric" placeholder="HH:MM" required />
+            </div>
+
+            <div class="field field-full">
+              <label>State</label>
+              <div class="segmented-control" id="stateSegment">
+                <button class="segment red" type="button" data-state="red">Red</button>
+                <button class="segment yellow" type="button" data-state="yellow">Yellow</button>
+                <button class="segment green" type="button" data-state="green">Green</button>
+              </div>
+              <input id="entryState" type="hidden" required />
+            </div>
+
+            <div class="field field-full">
+              <label>Response type</label>
+              <div class="response-type-box" id="responseTypeBox">
+                <span class="response-type-label">Posture:</span>
+                <strong id="responseType">—</strong>
+              </div>
+            </div>
+
+            <div class="field field-full">
+              <label for="entryContext">Context</label>
+              <input id="entryContext" type="text" maxlength="120" placeholder="Dryden text + Katz correction" />
+            </div>
+
+            <div class="field">
+              <label for="entryFeeling">Feeling</label>
+              <input id="entryFeeling" type="text" maxlength="40" placeholder="hit, pressured, steady..." />
+            </div>
+
+            <div class="field">
+              <label for="entryAction">Action taken</label>
+              <select id="entryAction" required>
+                <option value="">Select</option>
+                <option>No response</option>
+                <option>Brief response</option>
+                <option>Normal response</option>
+                <option>Overexplained</option>
+                <option>Paused</option>
+                <option>Deferred</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="entryNotes">Notes</label>
+              <textarea id="entryNotes" rows="3" placeholder="Optional one-line note"></textarea>
+            </div>
+          </div>
+
+          <div class="signal-panel" id="signalPanel">
+            <div class="signal-status neutral" id="signalStatus">Choose red, yellow, or green.</div>
+            <div class="signal-copy" id="signalCopy">Red = deflect. Yellow = contain. Green = respond.</div>
+            <div class="script-box" id="scriptBox">Script: —</div>
+          </div>
+
+          <div class="form-actions sticky-actions">
+            <button class="primary-btn" type="submit">Save Entry</button>
+            <button class="ghost-btn" id="clearBtn" type="button">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card history-card">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Timeline</p>
+            <h2>Today’s entries</h2>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
